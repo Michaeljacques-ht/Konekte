@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classement des agents — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Classement</span>
+    <a class="sup-retour" id="retour" href="/agents.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Classement des agents</h1>
+      <p class="sup-amorce">Les agents actuellement certifiés, classés sur la période choisie. Les distinctions sont indicatives : elles ne donnent droit à aucune prime.</p>
+    </div>
+
+    <section class="sup-panneau">
+      <div class="sup-outils" style="margin:0">
+        <div>
+          <label for="mode">Période</label>
+          <select id="mode">
+            <option value="mois">Par mois</option>
+            <option value="annee">Par année</option>
+          </select>
+        </div>
+        <div>
+          <label for="mois">Mois</label>
+          <input id="mois" type="month">
+        </div>
+        <div>
+          <label for="critere">Classer selon</label>
+          <select id="critere">
+            <option value="affiliations">Entreprises affiliées</option>
+            <option value="revenu">Revenus encaissés par Konekte</option>
+            <option value="commission">Commissions brutes</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <p class="esp-msg" id="msg" role="alert"></p>
+
+    <div class="esp-sortie" id="contenu"></div>
+
+    <p class="sup-amorce" style="font-size:13.5px;color:var(--gris)">Périodes en temps universel. Montants bruts en gourdes, hors régularisations.</p>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+<script src="/agent-classement.js"></script>
+</body>
+</html>

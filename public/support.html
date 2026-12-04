@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes demandes d'assistance — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Demandes d'assistance</span>
+    <a class="sup-retour" id="retour" href="/dashboard.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Demandes d'assistance</h1>
+      <p class="sup-amorce">Chaque demande garde l'historique des échanges et les pièces jointes.
+        Précisez votre appareil, votre navigateur et les étapes qui provoquent l'erreur : c'est ce qui fait gagner le plus de temps.</p>
+    </div>
+
+    <p class="sup-etat" id="alertes" role="status"></p>
+    <p class="sup-etat" id="info" role="status"></p>
+
+    <section class="sup-panneau" id="creation" hidden>
+      <h2>Nouvelle demande</h2>
+      <p>Un technicien la reprend et vous répond ici même.</p>
+      <form class="sup-form" id="nouveau">
+        <label for="t-sujet">Sujet</label>
+        <input id="t-sujet" name="sujet" required maxlength="120" placeholder="En une phrase : ce qui ne marche pas">
+        <label for="t-cat">Catégorie</label>
+        <select id="t-cat" name="categorie">
+          <option>Connexion</option>
+          <option>Paiement</option>
+          <option>Boutique</option>
+          <option>Réservation</option>
+          <option>Abonnement</option>
+          <option>Autre</option>
+        </select>
+        <label for="t-msg">Description</label>
+        <textarea id="t-msg" name="message" required maxlength="4000" rows="6"
+          placeholder="Ce que vous faisiez, ce qui s'est affiché, sur quel téléphone ou quel navigateur."></textarea>
+        <div class="sup-actions">
+          <button>Envoyer la demande</button>
+        </div>
+      </form>
+      <p class="sup-garde" style="margin-bottom:0">
+        <span>
+          <b>Ne communiquez jamais vos mots de passe, codes reçus par SMS ou secrets de paiement.</b>
+          Un technicien Konekte n'en a pas besoin.
+        </span>
+      </p>
+    </section>
+
+    <section class="sup-panneau">
+      <div class="sup-outils">
+        <div>
+          <label for="filtre">Afficher</label>
+          <select id="filtre">
+            <option value="">Toutes les demandes</option>
+            <option value="ouvert">Ouvertes</option>
+            <option value="en_cours">En cours</option>
+            <option value="attente">En attente</option>
+            <option value="resolu">Résolues</option>
+            <option value="ferme">Fermées</option>
+          </select>
+        </div>
+        <button class="btn btn-contour" id="refresh" type="button">Actualiser</button>
+        <a class="btn btn-fantome btn-petit" id="analytics" hidden href="/support-analytics.html">Rapports et délais</a>
+        <a class="btn btn-fantome btn-petit" id="publicAdmin" hidden href="/support-public-admin.html">Demandes publiques</a>
+      </div>
+      <div class="sup-flux" id="liste"></div>
+    </section>
+
+    <section class="sup-panneau sup-faq">
+      <h2>Réponses immédiates</h2>
+      <p>Les trois blocages les plus fréquents.</p>
+      <details>
+        <summary>Je n'arrive plus à me connecter</summary>
+        <p>Vérifiez le numéro WhatsApp et le mot de passe saisis. Si le problème persiste, utilisez
+          <a href="/mot-de-passe.html">la réinitialisation du mot de passe</a>, ou
+          <a href="/support-public.html">demandez un rappel sur WhatsApp</a>. Ne partagez jamais vos codes.</p>
+      </details>
+      <details>
+        <summary>Ma boutique ne s'affiche pas</summary>
+        <p>Essayez une autre connexion internet, puis actualisez la page. Notez le navigateur, le modèle de
+          téléphone et le message d'erreur exact : joignez une capture à votre demande.</p>
+      </details>
+      <details>
+        <summary>Un paiement reste en attente</summary>
+        <p>Conservez la référence de la transaction et ne payez pas une seconde fois avant vérification.
+          Transmettez la référence dans votre demande, jamais le code secret.</p>
+      </details>
+      <p style="margin-top:16px"><a href="/help-center.html">Toute la documentation</a> · <a href="/tutoriel.html">Guides et tutoriels</a></p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — konekte kliyan ak biznis yo</span>
+    <a href="/support-pro.html">Aide et assistance</a>
+    <a href="/ai-support.html">Assistant technique</a>
+    <a href="/support-public.html">Assistance sans connexion</a>
+  </div>
+</footer>
+
+<script src="/support.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+=== tests/agent-card.js
+Carte: accès public, QR, suspension, format refusé, retrait photo, autorisation OK
+=== tests/agent-classement.js
+10 assertions réussies
+=== tests/agent-finance.js
+5 assertions OK
+=== tests/agent-identite.js
+Identité: 10 assertions réussies
+=== tests/agent-objectifs.js
+6 assertions réussies
+=== tests/agent-security.js
+TAP version 13
+# Subtest: origine et JSON
+ok 1 - origine et JSON
+  ---
+  duration_ms: 1.395415
+  type: 'test'
+  ...
+# Subtest: réservation durable et annulation si disque indisponible
+ok 2 - réservation durable et annulation si disque indisponible
+  ---
+  duration_ms: 7.085317
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18.869101
+=== tests/agent-territoires.js
+10 assertions réussies
+=== tests/agents-reconciliation.js
+TAP version 13
+# Subtest: paiement comptabilisé une seule fois
+ok 1 - paiement comptabilisé une seule fois
+  ---
+  duration_ms: 1.712563
+  type: 'test'
+  ...
+# Subtest: échec libère la réservation sans versement
+ok 2 - échec libère la réservation sans versement
+  ---
+  duration_ms: 0.189636
+  type: 'test'
+  ...
+# Subtest: vérification préalable obligatoire
+ok 3 - vérification préalable obligatoire
+  ---
+  duration_ms: 0.181484
+  type: 'test'
+  ...
+# Subtest: administrateur obligatoire
+ok 4 - administrateur obligatoire
+  ---
+  duration_ms: 0.119701
+  type: 'test'
+  ...
+# Subtest: échec disque annule la clôture en mémoire
+ok 5 - échec disque annule la clôture en mémoire
+  ---
+  duration_ms: 0.2253
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9.833773

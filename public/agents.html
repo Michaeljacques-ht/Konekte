@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace agent — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Espace agent</span>
+    <a class="sup-retour" href="/">Accueil Konekte</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Espace agent</h1>
+      <p class="sup-amorce">Vos entreprises affiliées, vos commissions, votre formation et votre carte professionnelle.</p>
+    </div>
+
+    <p class="esp-msg" id="msg" role="alert"></p>
+
+    <section class="sup-panneau" id="signup">
+      <h2>Devenir agent Konekte</h2>
+      <p>Vous inscrivez des commerçants autour de vous, vous les accompagnez au démarrage, et vous touchez un pourcentage de ce que Konekte encaisse sur chaque entreprise affiliée.</p>
+      <form class="sup-form" id="form">
+        <div class="sup-duo">
+          <div><label for="s-nom">Nom complet</label><input id="s-nom" name="nom" required></div>
+          <div><label for="s-mail">Courriel</label><input id="s-mail" name="email" type="email" required></div>
+          <div><label for="s-tel">Numéro WhatsApp</label><input id="s-tel" name="telephone" type="tel" inputmode="tel" required placeholder="3X XX XX XX" aria-describedby="s-tel-aide"></div>
+          <div><label for="s-com">Commune</label><input id="s-com" name="commune" required placeholder="Saint-Marc"></div>
+        </div>
+        <p class="sup-aide" id="s-tel-aide">C'est avec ce numéro et ce mot de passe que vous vous connecterez ensuite.</p>
+        <label for="s-mdp">Mot de passe</label>
+        <input id="s-mdp" name="motdepasse" type="password" minlength="12" required placeholder="12 caractères minimum">
+        <label class="sup-coche">
+          <input type="checkbox" name="accepte" required>
+          <span>Je demande à rejoindre le programme et j'accepte que mes données soient traitées pour examiner cette candidature.</span>
+        </label>
+        <div class="sup-actions"><button>Créer mon compte</button></div>
+      </form>
+      <p class="sup-aide">Vous avez déjà un compte agent ? <a href="/connexion.html">Se connecter</a></p>
+    </section>
+
+    <div class="esp-sortie" id="content"></div>
+
+    <!-- Les modules ne servent qu'à un agent connecté : affichés au-dessus du
+         formulaire d'inscription, ils promettaient des pages fermées. Ils
+         apparaissent maintenant sous l'espace, une fois la session ouverte. -->
+    <div id="modules" hidden>
+      <p class="sup-titre-groupe">Mes modules</p>
+      <div class="esp-modules">
+        <a href="/agent-objectifs.html">Objectifs du mois<small>Ce que vous visez et où vous en êtes.</small></a>
+        <a href="/agent-classement.html">Classement<small>Votre place parmi les agents certifiés.</small></a>
+        <a href="/agent-territoires.html">Territoires<small>Les zones que vous couvrez.</small></a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+<script src="/agents-espace.js"></script>
+</body>
+</html>

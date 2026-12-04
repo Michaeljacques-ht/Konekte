@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi financier des agents — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Suivi financier</span>
+    <a class="sup-retour" href="/agents-admin.html">Administration</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Suivi financier des agents</h1>
+      <p class="sup-amorce">Les statuts fournisseur se mettent à jour tout seuls. La clôture, elle, reste une décision administrative.</p>
+    </div>
+
+    <section class="sup-panneau">
+      <div class="sup-outils" style="margin:0">
+        <button class="btn btn-contour" id="refresh" type="button">Actualiser</button>
+      </div>
+    </section>
+
+    <p class="esp-msg" id="msg" role="alert"></p>
+
+    <section class="sup-panneau">
+      <h2>Anomalies</h2>
+      <p>Les opérations qui ne se rapprochent pas, à examiner en premier.</p>
+      <div class="esp-sortie" id="a" aria-live="polite"></div>
+    </section>
+
+    <section class="sup-panneau">
+      <h2>Retraits en traitement</h2>
+      <p>Demandes parties chez le fournisseur et pas encore confirmées.</p>
+      <div class="esp-sortie" id="r" aria-live="polite"></div>
+    </section>
+
+    <section class="sup-panneau">
+      <h2>Journal des rapprochements</h2>
+      <p>Ce qui a été vérifié, quand, et par qui.</p>
+      <div class="esp-sortie" id="j" aria-live="polite"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+<script src="/agent-finance.js"></script>
+</body>
+</html>

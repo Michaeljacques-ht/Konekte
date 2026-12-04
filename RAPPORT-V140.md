@@ -1,0 +1,1 @@
+V140 : coordination de sessions liées aux tickets, consentement explicite, expiration 30 minutes, arrêt et historique. Pas de partage d’écran transmis, de code de connexion externe ni de contrôle à distance. Aucun nouveau secret. Tests unitaires uniquement, pas de navigateur ni de déploiement. Limite 30 sessions par ticket. Actualisation manuelle.

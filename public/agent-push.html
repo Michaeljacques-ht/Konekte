@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications — Konekte Agents</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Notifications</span>
+    <a class="sup-retour" id="retour" href="/agents.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Notifications sur cet appareil</h1>
+      <p class="sup-amorce">Recevez une alerte quand une entreprise que vous avez affiliée franchit une étape. Les notifications sont génériques : aucun détail d'affaire n'y figure.</p>
+    </div>
+
+    <p class="sup-etat" id="etat" role="status"></p>
+
+    <section class="sup-panneau">
+      <h2>Cet appareil</h2>
+      <p>Chaque appareil s'active séparément. Sur iPhone, installez d'abord Konekte sur l'écran d'accueil (iOS 16.4 ou plus récent).</p>
+      <div class="sup-actions">
+        <button id="on">Activer les notifications</button>
+        <button class="btn btn-contour" id="off">Désactiver cet appareil</button>
+        <button class="btn btn-fantome" id="test">Envoyer un essai</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+<script src="/agent-push.js"></script>
+</body>
+</html>

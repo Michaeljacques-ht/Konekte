@@ -1,0 +1,2 @@
+# V133 — Support technique
+Tickets privés par entreprise, réponses administratives, priorité et statut, journal des changements, lien WhatsApp manuel, tutoriels existants. Accès depuis dashboard et admin. Écriture stricte avec restauration mémoire en cas d'échec. Limites : pas de rôle technicien distinct, pièces jointes, notifications automatiques, support public avant connexion, ni tests navigateur/production. Base JSON mono-instance. Aucune variable nouvelle.

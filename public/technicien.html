@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace technicien — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Espace technicien</span>
+    <a class="sup-retour" href="/support-pro.html">Toutes les aides</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Espace technicien</h1>
+      <p class="sup-amorce">Votre disponibilité décide des demandes qui vous sont affectées.
+        Mettez-vous indisponible avant de quitter votre poste plutôt que de laisser des tickets sans réponse.</p>
+    </div>
+
+    <p class="sup-etat" id="info" role="status"></p>
+
+    <section class="sup-panneau" id="login" hidden>
+      <h2>Connexion</h2>
+      <p>Identifiants fournis par l'administration Konekte.</p>
+      <form class="sup-form" id="connexion">
+        <label for="id-tech">Identifiant technicien</label>
+        <input id="id-tech" name="identifiant" required autocomplete="username" placeholder="tech.nom">
+        <label for="mdp-tech">Mot de passe</label>
+        <input id="mdp-tech" name="motdepasse" type="password" required autocomplete="current-password">
+        <div class="sup-actions">
+          <button>Se connecter</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="espace" hidden>
+      <section class="sup-panneau">
+        <div class="sup-outils" style="margin:0">
+          <a class="btn btn-primaire" href="/support.html">Ouvrir la file des demandes</a>
+          <button class="btn btn-fantome" id="sortir" type="button">Se déconnecter</button>
+        </div>
+      </section>
+
+      <section class="sup-panneau" id="creation" hidden>
+        <h2>Créer un compte technicien</h2>
+        <p>Le mot de passe initial doit faire au moins douze caractères. Communiquez-le de vive voix, jamais par message.</p>
+        <form class="sup-form" id="creationTech">
+          <div class="sup-duo">
+            <div>
+              <label for="n-nom">Nom</label>
+              <input id="n-nom" name="nom" required maxlength="100">
+            </div>
+            <div>
+              <label for="n-id">Identifiant</label>
+              <input id="n-id" name="identifiant" required placeholder="tech.nom">
+            </div>
+            <div>
+              <label for="n-mdp">Mot de passe initial</label>
+              <input id="n-mdp" name="motdepasse" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+            </div>
+            <div>
+              <label for="n-spe">Spécialité</label>
+              <select id="n-spe" name="specialite">
+                <option>Connexion</option>
+                <option>Paiement</option>
+                <option>Boutique</option>
+                <option>Réservation</option>
+                <option>Abonnement</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="sup-actions">
+            <button>Créer le compte</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="sup-panneau">
+        <h2>L'équipe</h2>
+        <p>Disponibilité et état de chaque compte.</p>
+        <div class="sup-flux" id="liste"></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace réservé à l'équipe</span>
+    <a href="/support.html">File des demandes</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/technicien.js" defer></script>
+</body>
+</html>

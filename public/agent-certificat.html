@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificat d'agent — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Certificat d'agent</span>
+    <a class="sup-retour" href="/agents.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <p class="sup-etat" id="status" role="status">Vérification…</p>
+
+    <article class="esp-certificat" id="certificat" hidden>
+      <img src="/logo-marque.png" alt="Konekte">
+      <p class="esp-mention">CERTIFICAT PROFESSIONNEL</p>
+      <h1>Agent Konekte</h1>
+      <div class="esp-regle"></div>
+      <p>Konekte atteste que</p>
+      <p class="esp-nom" id="nom"></p>
+      <p>a suivi la formation des agents et exerce sous les conditions du programme.</p>
+      <p class="esp-ref" id="code"></p>
+      <p class="esp-ref" id="date"></p>
+    </article>
+
+    <div class="sup-actions">
+      <button id="print" hidden>Imprimer ou enregistrer en PDF</button>
+    </div>
+
+    <p class="sup-amorce" style="font-size:13.5px;color:var(--gris)">
+      Ce certificat se vérifie en ligne à tout moment : son authenticité tient à la page, pas au papier.
+    </p>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/agent-certificat.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistance à distance — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Assistance à distance</span>
+    <a class="sup-retour" href="/support.html">Mes demandes</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Session avec un technicien</h1>
+      <p class="sup-amorce">Une session de coordination réserve un créneau de trente minutes pendant lequel
+        un technicien vous accompagne, par message ou par téléphone, pendant que vous manipulez vous-même votre appareil.</p>
+    </div>
+
+    <p class="sup-garde">
+      <span>
+        <b>Personne ne voit votre écran et personne ne prend la main sur votre téléphone.</b>
+        Konekte ne transmet aucune image de votre appareil. Si l'on vous demande d'installer une application
+        de contrôle à distance ou de donner un code de connexion, ce n'est pas Konekte : refusez et signalez-le.
+        <span class="ht">Pèsonn pa wè ekran w, pèsonn pa pran kontwòl telefòn ou.</span>
+      </span>
+    </p>
+
+    <p class="sup-etat" id="info" role="status"></p>
+
+    <section class="sup-panneau">
+      <h2>Sessions</h2>
+      <p>La plus récente en premier.</p>
+      <div class="sup-flux" id="sessions"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — konekte kliyan ak biznis yo</span>
+    <a href="/support.html">Mes demandes</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/remote-support.js" defer></script>
+</body>
+</html>

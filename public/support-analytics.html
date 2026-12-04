@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapports du support — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Rapports du support</span>
+    <a class="sup-retour" href="/support.html">File des demandes</a>
+  </div>
+</header>
+
+<main class="sup-corps">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Rapports et délais</h1>
+      <p class="sup-amorce">Demandes créées pendant la période, lues dans leur état actuel.</p>
+    </div>
+
+    <section class="sup-panneau">
+      <div class="sup-outils">
+        <div>
+          <label for="jours">Période</label>
+          <select id="jours">
+            <option value="1">Dernières 24 heures</option>
+            <option value="7">7 derniers jours</option>
+            <option value="30" selected>30 derniers jours</option>
+            <option value="90">90 derniers jours</option>
+          </select>
+        </div>
+        <button class="btn btn-contour" id="refresh" type="button">Actualiser</button>
+        <button class="btn btn-fantome" id="export" type="button" disabled>Exporter en CSV</button>
+      </div>
+      <p class="sup-etat" id="info" role="status" style="margin:0"></p>
+    </section>
+
+    <section class="sup-kpi" id="kpi" data-donnees hidden></section>
+
+    <section class="sup-panneau" style="margin-top:18px" data-donnees hidden>
+      <h2>Par catégorie</h2>
+      <p>Où se concentrent les demandes.</p>
+      <div class="sup-tableau" id="categories"></div>
+    </section>
+
+    <section class="sup-panneau" data-donnees hidden>
+      <h2>Par intervenant</h2>
+      <p>Répartition selon l'affectation actuelle. Ce n'est pas un historique : une demande réaffectée
+        compte pour son intervenant du moment, pas pour celui qui l'a traitée hier.</p>
+      <div class="sup-tableau" id="intervenants"></div>
+    </section>
+
+    <section class="sup-panneau">
+      <h2>Comment lire ces chiffres</h2>
+      <p>Les délais sont calendaires, nuits et dimanches compris.</p>
+      <div class="sup-faq">
+        <details>
+          <summary>Qu'est-ce qu'un SLA respecté ?</summary>
+          <p>Le délai de première réponse attendu dépend de la priorité actuelle de la demande :
+            30 minutes en priorité critique, 2 heures en priorité haute, 24 heures en priorité normale.
+            Une demande dont la priorité a changé est jugée sur sa priorité du moment.</p>
+        </details>
+        <details>
+          <summary>Pourquoi les demandes publiques n'apparaissent-elles pas ?</summary>
+          <p>Les appels à l'aide laissés sans connexion ne sont pas des demandes suivies : ils n'ont ni
+            priorité ni affectation. Ils se consultent dans <a href="/support-public-admin.html">Demandes publiques</a>.</p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace réservé à l'équipe</span>
+    <a href="/support.html">File des demandes</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/support-analytics.js" defer></script>
+</body>
+</html>

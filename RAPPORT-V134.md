@@ -1,0 +1,2 @@
+# V134 Support avancé
+Affectation manuelle aux administrateurs existants, note unique de 1 à 5 après résolution, indicateurs par périmètre autorisé, FAQ statique. Le délai mesure la première résolution ou clôture enregistrée, en minutes calendaires; anciens tickets sans date exclus. Pas de rôle technicien indépendant, pièces jointes, accès public ou notifications automatiques. Aucun déploiement ni test navigateur.

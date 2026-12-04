@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation — Konekte</title>
+<meta name="description" content="Les réponses écrites aux questions les plus fréquentes sur Konekte.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Documentation</span>
+    <a class="sup-retour" href="/support-pro.html">Toutes les aides</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Documentation</h1>
+      <p class="sup-amorce">Cherchez par mot ou parcourez par sujet. Les accents ne comptent pas :
+        « reservation » trouve « réservation ».</p>
+    </div>
+
+    <div class="sup-outils">
+      <div style="flex:2">
+        <label for="recherche">Que cherchez-vous ?</label>
+        <input id="recherche" type="search" placeholder="paiement, mot de passe, livraison…">
+      </div>
+      <div>
+        <label for="categorie">Sujet</label>
+        <select id="categorie"><option value="">Tous les sujets</option></select>
+      </div>
+    </div>
+
+    <p class="sup-etat" id="info" role="status"></p>
+
+    <section class="sup-articles" id="articles"></section>
+
+    <section class="sup-panneau" id="gestion" hidden>
+      <h2>Rédiger la documentation</h2>
+      <p>Ce que vous publiez ici est lu par les commerçants et sert de base aux réponses de l'assistant.</p>
+      <form class="sup-form" id="edition">
+        <input name="id" type="hidden">
+        <label for="art-titre">Titre</label>
+        <input id="art-titre" name="titre" required maxlength="160" placeholder="Comment retirer l'argent de mon portefeuille">
+        <label for="art-cat">Sujet</label>
+        <select id="art-cat" name="categorie"></select>
+        <label for="art-contenu">Contenu</label>
+        <textarea id="art-contenu" name="contenu" required maxlength="12000" rows="9"
+          placeholder="Écrivez comme vous l'expliqueriez à un commerçant au téléphone : une étape par ligne."></textarea>
+        <label class="sup-coche"><input type="checkbox" name="publie"><span>Publier maintenant. Sans cette case, l'article reste un brouillon visible de vous seul.</span></label>
+        <div class="sup-actions">
+          <button>Enregistrer l'article</button>
+          <button class="btn btn-fantome" type="reset">Vider le formulaire</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="sup-garde">
+      <span>
+        <b>Aucun guide ne vous demandera votre mot de passe.</b>
+        Si une page ou une personne vous le demande, arrêtez et prévenez-nous.
+        <span class="ht">Pa bay modpas ou bay pèsonn.</span>
+      </span>
+    </p>
+
+    <section class="sup-panneau">
+      <h2>Vous n'avez pas trouvé ?</h2>
+      <p>Trois chemins, du plus rapide au plus suivi.</p>
+      <div class="sup-routes">
+        <a class="sup-route" href="/ai-support.html">
+          <span class="sup-pic" data-ic="chat" aria-hidden="true"></span>
+          <span><b>Demander à l'assistant</b><span>Une question en français ou en kreyòl, une réponse tout de suite.</span></span>
+        </a>
+        <a class="sup-route" href="/support.html">
+          <span class="sup-pic" data-ic="ticket" aria-hidden="true"></span>
+          <span><b>Ouvrir une demande</b><span>Un technicien vous répond et vous suivez l'avancement.</span></span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — konekte kliyan ak biznis yo</span>
+    <a href="/support-pro.html">Aide et assistance</a>
+    <a href="/tutoriel.html">Guides et tutoriels</a>
+  </div>
+</footer>
+
+<script src="/help-center.js" defer></script>
+</body>
+</html>

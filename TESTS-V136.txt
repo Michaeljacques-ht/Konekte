@@ -1,0 +1,74 @@
+Carte: accès public, QR, suspension, format refusé, retrait photo, autorisation OK
+10 assertions réussies
+5 assertions OK
+Identité: 10 assertions réussies
+6 assertions réussies
+TAP version 13
+# Subtest: origine et JSON
+ok 1 - origine et JSON
+  ---
+  duration_ms: 2.627601
+  type: 'test'
+  ...
+# Subtest: réservation durable et annulation si disque indisponible
+ok 2 - réservation durable et annulation si disque indisponible
+  ---
+  duration_ms: 10.619355
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26.743408
+10 assertions réussies
+TAP version 13
+# Subtest: paiement comptabilisé une seule fois
+ok 1 - paiement comptabilisé une seule fois
+  ---
+  duration_ms: 3.26265
+  type: 'test'
+  ...
+# Subtest: échec libère la réservation sans versement
+ok 2 - échec libère la réservation sans versement
+  ---
+  duration_ms: 0.23867
+  type: 'test'
+  ...
+# Subtest: vérification préalable obligatoire
+ok 3 - vérification préalable obligatoire
+  ---
+  duration_ms: 0.193742
+  type: 'test'
+  ...
+# Subtest: administrateur obligatoire
+ok 4 - administrateur obligatoire
+  ---
+  duration_ms: 0.13548
+  type: 'test'
+  ...
+# Subtest: échec disque annule la clôture en mémoire
+ok 5 - échec disque annule la clôture en mémoire
+  ---
+  duration_ms: 0.409211
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15.691375
+10 assertions OK
+4 assertions WhatsApp OK
+10 assertions pièces OK
+15 assertions V135 OK
+11 assertions support OK
+8 assertions V134 OK

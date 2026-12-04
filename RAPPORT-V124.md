@@ -1,0 +1,2 @@
+# V124 — Objectifs mensuels
+Objectifs individuels par mois UTC : affiliations, revenus confirmés Konekte, commissions brutes HTG. Administration seule en écriture, agent en lecture de ses propres résultats. Calcul selon les sources de revenus existantes, sans primes ni ajustements. Les objectifs sont modifiables, sans historique des modifications (dernier auteur et date conservés). Tests unitaires : six assertions. Tests navigateur et production non réalisés. Les données historiques sans date d'affiliation ne sont pas comptées.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="/compat.js?v=112"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrire mon entreprise — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css?v=112">
+<style>body{background:var(--fond);padding:20px}.boite{max-width:620px;margin:auto}label{display:block;margin-top:12px}details{margin:16px 0}input[type=checkbox]{width:auto}.lecture{max-height:260px;overflow:auto;padding:12px}</style></head><body><main class="boite"><div class="centre mb"><a href="/"><img src="/logo.png" alt="Konekte" style="height:80px"></a></div><div class="carte"><div class="carte-corps"><h1>Créer mon entreprise</h1><p>Accès immédiat, sans activation ni validation administrative.</p><form id="inscription">
+<label for="nomEnt">Nom commercial *</label><input id="nomEnt" required maxlength="120">
+<label for="metier">Activité *</label><select id="metier" required><option value="">Chargement…</option></select>
+<label for="nomResp">Nom du responsable *</label><input id="nomResp" required maxlength="120" autocomplete="name">
+<label for="tel">Numéro WhatsApp *</label><input id="tel" type="tel" required autocomplete="tel" placeholder="+509 3712 3456"><p class="aide">Utilisez votre numéro WhatsApp actif. Konekte pourra vous contacter pour la gestion de votre compte. Ce numéro sera aussi le contact public initial de votre entreprise, modifiable dans votre espace.</p>
+<label for="mdp">Mot de passe *</label><input id="mdp" type="password" required minlength="12" maxlength="128" autocomplete="new-password"><p class="aide">Au moins 12 caractères. Préférez une phrase secrète unique.</p>
+<label for="mdp2">Confirmer le mot de passe *</label><input id="mdp2" type="password" required autocomplete="new-password">
+<details><summary>Informations facultatives</summary><label for="ville">Commune</label><input id="ville"><label for="departement">Département</label><select id="departement"><option value="">Choisir plus tard</option></select></details>
+<p>Forfait Découverte : 30 jours d’essai, puis 1 000 HTG/mois selon les conditions en vigueur. Aucun paiement maintenant. Vous pourrez changer de forfait ou résilier.</p><details><summary>Lire le règlement Konekte</summary><div class="lecture mt" id="texteLegal">
+        <h4>1. Objet</h4>
+        <p>Konekte met à disposition des entreprises haïtiennes une plateforme de prise de rendez-vous, de réservation et de vente en ligne. L'entreprise inscrite conserve la pleine responsabilité des services et produits qu'elle propose.</p>
+        <h4>2. Engagements de l'entreprise</h4>
+        <ul>
+          <li>Fournir des informations exactes sur son activité, ses prix et sa disponibilité.</li>
+          <li>Honorer les rendez-vous, réservations et commandes acceptés.</li>
+          <li>Prévenir sans délai le client en cas d'annulation ou de retard.</li>
+          <li>Respecter la législation haïtienne applicable à son activité, y compris les autorisations et licences requises.</li>
+          <li>Ne pas proposer de biens ou services illicites.</li>
+        </ul>
+        <h4>3. Commission et règlement</h4>
+        <p>Une commission est prélevée sur chaque encaissement réalisé par la plateforme. Son taux dépend du forfait choisi. Les sommes encaissées, commission déduite, sont créditées au portefeuille de l'entreprise, qui peut en demander le retrait.</p>
+        <h4>4. Période d'essai et abonnement</h4>
+        <p>Toute nouvelle entreprise bénéficie de 30 jours d'utilisation gratuite à compter de son inscription. À l'issue de cette période, l'abonnement correspondant au forfait choisi devient exigible. L'entreprise peut changer de forfait ou résilier à tout moment avant la première échéance, sans frais.</p>
+        <h4>5. Données</h4>
+        <p>Les données des clients recueillies par l'entreprise via la plateforme ne peuvent être utilisées qu'aux fins de la prestation. Leur revente ou leur cession est interdite.</p>
+        <h4>6. Suspension</h4>
+        <p>Konekte peut suspendre un compte en cas de manquement grave, de réclamations répétées ou d'activité frauduleuse, après notification à l'entreprise.</p>
+        <h4>7. Résiliation</h4>
+        <p>L'entreprise peut résilier à tout moment depuis son espace. Les rendez-vous et commandes déjà acceptés restent dus.</p>
+        <h4>8. Droit applicable</h4>
+        <p>Le présent règlement est soumis au droit haïtien. Tout différend fera l'objet d'une recherche de solution amiable avant toute action.</p>
+      </div>
+      </details><label><input type="checkbox" id="politique" required> J’accepte le règlement et les conditions du forfait Découverte.</label><label><input type="checkbox" id="veracite" required> Je suis habilité à représenter cette entreprise.</label><p class="aide">Après inscription, configurez la vérification en deux étapes pour permettre la récupération sécurisée de votre compte.</p><p id="err" role="alert" class="champ-erreur"></p><button id="btn" class="btn btn-primaire btn-large" style="width:100%" disabled>Créer mon compte</button></form><p class="centre mt"><a href="/connexion.html">Déjà inscrit ? Se connecter</a></p></div></div></main><script src="/app.js?v=112"></script><script>
+const el=id=>document.getElementById(id), val=id=>el(id).value.trim();
+(async()=>{try{const ref=await api('/api/metiers');el('metier').replaceChildren(new Option('Choisir une activité',''));for(const [k,m] of Object.entries(ref.METIERS))el('metier').append(new Option(m.nom?.fr || m.titre?.fr || m.nom || k,k));const q=new URLSearchParams(location.search);if(ref.METIERS[q.get('metier')])el('metier').value=q.get('metier');el('btn').disabled=false;}catch(e){el('err').textContent='Impossible de charger les activités. Actualisez la page.';}try{const g=await api('/api/geo');for(const [k,d] of Object.entries(g.departements))el('departement').append(new Option(d.nom||k,k));}catch(e){}})();
+el('inscription').addEventListener('submit',async e=>{e.preventDefault();el('err').textContent='';el('btn').disabled=true;try{await api('/api/inscription','POST',{nomEntreprise:val('nomEnt'),nomResponsable:val('nomResp'),metier:val('metier'),telephoneConnexion:val('tel'),ville:val('ville'),departement:val('departement'),motdepasse:el('mdp').value,motdepasse2:el('mdp2').value,politiqueAcceptee:el('politique').checked,veracite:el('veracite').checked,codeAgent:new URLSearchParams(location.search).get('agent')||''});location.href='/dashboard.html';}catch(e){el('err').textContent=e.message;el('btn').disabled=false;}});
+</script></body></html>

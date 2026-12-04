@@ -1,0 +1,2 @@
+# V119 — Retraits agents PlopPlop (intégration candidate)
+Réutilise plopplop.js et les identifiants serveur existants. Validation admin, référence persistée avant appel, réservation du solde pendant traitement, vérification par référence. Aucun renvoi automatique. Le statut fournisseur est affiché mais aucun statut final n'est interprété sans documentation contractuelle : rapprochement final et libération du solde restent à implémenter. Frais et autorisation de reversement à confirmer. Ne pas activer en production avant validation. Contrôles syntaxiques uniquement.

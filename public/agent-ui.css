@@ -1,0 +1,4 @@
+/* Conservé pour les pages et les caches qui pointent encore ici.
+   Tout le système vit désormais dans espace-ui.css, partagé avec
+   les écrans de support. */
+@import "/espace-ui.css";

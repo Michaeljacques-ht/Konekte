@@ -1,0 +1,2 @@
+# V123
+Projet contractuel versionné, empreinte SHA-256, historique intégral, consultation administrative et impression navigateur. Acceptation désactivée par défaut. AGENT_CONTRAT_ACTIF=true active le parcours de test uniquement; ne pas activer en production sans remplacement du projet par un texte juridiquement validé. Les anciennes conditions et les règles de retrait restent inchangées. Aucun déploiement ni test navigateur.

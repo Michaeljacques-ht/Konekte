@@ -1,0 +1,1 @@
+Centre d’aide public, recherche locale sans accents, catégories, création et modification administrative, publication et brouillons. Trois guides initiaux. Texte brut rendu sans HTML. Pas de vidéos, votes, pièces jointes ou suppression dans cette version. Aucun déploiement ni test navigateur. Aucune nouvelle variable d’environnement.

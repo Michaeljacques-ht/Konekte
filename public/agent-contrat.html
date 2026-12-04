@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrat et engagements — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup sup-interne">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Contrat</span>
+    <a class="sup-retour" id="retour" href="/agents.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Contrat et engagements</h1>
+      <p class="sup-amorce">La version en vigueur de votre contrat d'agent. Votre acceptation est datée et conservée ; vous pouvez l'imprimer à tout moment.</p>
+    </div>
+
+    <p class="esp-msg" id="msg" role="alert"></p>
+
+    <section class="sup-panneau">
+      <h2 id="titre"></h2>
+      <pre id="texte" class="esp-contrat"></pre>
+      <label class="sup-coche" id="consent">
+        <input type="checkbox" id="check">
+        <span>J'ai lu cette version et je l'accepte.</span>
+      </label>
+      <div class="sup-actions">
+        <button id="accept">Enregistrer mon acceptation</button>
+        <button class="btn btn-contour" type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+      </div>
+    </section>
+
+    <section class="sup-panneau">
+      <h2>Versions déjà acceptées</h2>
+      <div class="esp-sortie" id="historique"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+<script src="/agent-contrat.js"></script>
+</body>
+</html>

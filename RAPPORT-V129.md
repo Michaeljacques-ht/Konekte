@@ -1,0 +1,2 @@
+# V129 — Interfaces agents
+Base V128. CSS commun responsive sur 9 écrans, navigation par cartes sur les deux tableaux de bord, affichage structuré du journal financier et actualisation manuelle. Carte et certificat conservent leurs styles d'impression avec ajustements mobiles. Aucun changement aux API, données ou paiements. Contrôles syntaxiques Node sur serveur, SW et interface financière. Tests visuels et appareils réels non réalisés. Les limites financières de V128 restent applicables.

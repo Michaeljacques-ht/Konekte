@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Être rappelé sur WhatsApp — Konekte</title>
+<meta name="description" content="Vous n'arrivez plus à accéder à votre compte Konekte : laissez votre numéro WhatsApp, l'équipe vous rappelle.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Assistance sans connexion</span>
+    <a class="sup-retour" href="/connexion.html">Connexion</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Nous vous rappelons sur WhatsApp</h1>
+      <p class="sup-amorce">Vous n'arrivez plus à entrer dans votre compte ? Laissez votre numéro et dites en deux
+        lignes ce qui se passe. L'équipe vous écrit sur WhatsApp.</p>
+    </div>
+
+    <section class="sup-panneau">
+      <form class="sup-form" id="demande">
+        <label for="tel">Votre numéro WhatsApp</label>
+        <input id="tel" name="telephone" type="tel" inputmode="tel" required placeholder="+509 ..." maxlength="25">
+        <label for="msg">Que se passe-t-il ?</label>
+        <textarea id="msg" name="message" required maxlength="2000" rows="5"
+          placeholder="Exemple : depuis hier, le site dit que mon mot de passe est faux. Je n'ai rien changé."></textarea>
+        <div class="sup-actions">
+          <button>Envoyer ma demande</button>
+        </div>
+      </form>
+      <p class="sup-etat" id="info" role="status" style="margin:18px 0 0"></p>
+    </section>
+
+    <p class="sup-garde">
+      <span>
+        <b>N'écrivez pas votre mot de passe ni le code reçu par SMS.</b>
+        Votre numéro sert uniquement à traiter cette demande.
+        <span class="ht">Pa ekri modpas ou ni kòd SMS ou isit la.</span>
+      </span>
+    </p>
+
+    <section class="sup-panneau">
+      <h2>Avant d'attendre un rappel</h2>
+      <p>Ces deux pages règlent la plupart des blocages, tout de suite.</p>
+      <div class="sup-routes">
+        <a class="sup-route" href="/mot-de-passe.html">
+          <span class="sup-pic" data-ic="cle" aria-hidden="true"></span>
+          <span><b>Réinitialiser mon mot de passe</b><span>Si vous recevez encore vos courriels.</span></span>
+        </a>
+        <a class="sup-route" href="/ai-support.html">
+          <span class="sup-pic" data-ic="chat" aria-hidden="true"></span>
+          <span><b>Demander à l'assistant</b><span>Réponse immédiate, sans compte.</span></span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — konekte kliyan ak biznis yo</span>
+    <a href="/support-pro.html">Aide et assistance</a>
+    <a href="/help-center.html">Documentation</a>
+  </div>
+</footer>
+
+<script src="/support-public.js" defer></script>
+</body>
+</html>

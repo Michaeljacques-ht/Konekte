@@ -1,0 +1,2 @@
+# V141 — Support Analytics
+Rapport administratif, périodes glissantes 1/7/30/90 jours, agrégats par catégorie et affectation actuelle, export CSV. SLA première réponse selon priorité actuelle (30/120/1440 min), temps calendaires. Les demandes publiques ne sont pas incluses. Pas de rapports planifiés, ni attribution historique, ni test navigateur ou production. Aucune variable supplémentaire. 17 scripts de tests exécutés.

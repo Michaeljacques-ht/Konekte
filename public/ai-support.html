@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant technique — Konekte</title>
+<meta name="description" content="Posez votre question en français ou en kreyòl : l'assistant cherche la réponse dans la documentation Konekte.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Assistant technique</span>
+    <a class="sup-retour" href="/support-pro.html">Toutes les aides</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Posez votre question</h1>
+      <p class="sup-amorce">Écrivez comme vous parleriez. L'assistant cherche dans la documentation Konekte
+        et vous renvoie les passages utiles. <span lang="ht">Ou ka ekri an kreyòl.</span></p>
+    </div>
+
+    <p class="sup-etat" id="mode" role="status"></p>
+
+    <section class="sup-panneau">
+      <form class="sup-form" id="chat">
+        <label for="question">Votre question <span lang="ht" class="muet">· Kesyon ou</span></label>
+        <textarea id="question" maxlength="500" required rows="4"
+          placeholder="Exemple : mon client a payé mais la commande est encore en attente, que faire ?"></textarea>
+        <div class="sup-duo">
+          <div>
+            <label for="lang">Langue de la réponse</label>
+            <select id="lang">
+              <option value="fr">Français</option>
+              <option value="ht">Kreyòl ayisyen</option>
+            </select>
+          </div>
+        </div>
+        <label class="sup-coche">
+          <input type="checkbox" id="consent">
+          <span>J'accepte que ma question et les guides publics soient envoyés au fournisseur d'IA,
+            si cette option est active et si je suis connecté. Sans cette case, la recherche reste locale.</span>
+        </label>
+        <div class="sup-actions">
+          <button id="send">Demander de l'aide</button>
+          <button class="btn btn-fantome" id="clear" type="button">Effacer la conversation</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="sup-garde">
+      <span>
+        <b>N'écrivez jamais ici un mot de passe, un code secret ou un numéro de carte.</b>
+        Décrivez le problème, pas vos identifiants.
+        <span class="ht">Pa janm mete modpas, kòd sekrè oswa nimewo kat isit la.</span>
+      </span>
+    </p>
+
+    <section class="sup-flux" id="history" aria-live="polite"></section>
+
+    <section class="sup-panneau">
+      <h2>Si la réponse ne suffit pas</h2>
+      <div class="sup-routes">
+        <a class="sup-route" href="/support.html">
+          <span class="sup-pic" data-ic="ticket" aria-hidden="true"></span>
+          <span><b>Ouvrir une demande suivie</b><span>Un technicien reprend votre dossier. Compte connecté.</span></span>
+        </a>
+        <a class="sup-route" href="/support-public.html">
+          <span class="sup-pic" data-ic="telephone" aria-hidden="true"></span>
+          <span><b>Être rappelé sur WhatsApp</b><span>Si vous n'arrivez plus à vous connecter.</span></span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — konekte kliyan ak biznis yo</span>
+    <a href="/help-center.html">Documentation</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/ai-support.js" defer></script>
+</body>
+</html>

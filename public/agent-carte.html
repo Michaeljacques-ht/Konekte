@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma carte professionnelle — Konekte</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2C6B">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/espace-ui.css">
+</head>
+<body class="sup">
+
+<header class="sup-barre">
+  <div class="sup-dedans">
+    <a class="sup-logo" href="/"><img src="/logo-marque.png" alt="">Konekte</a>
+    <span class="sup-lieu">Carte professionnelle</span>
+    <a class="sup-retour" id="retour" href="/agents.html">Mon espace</a>
+  </div>
+</header>
+
+<main class="sup-corps sup-lecture">
+  <div class="sup-dedans">
+
+    <div class="sup-tete">
+      <h1>Ma carte professionnelle</h1>
+      <p class="sup-amorce">Imprimée au format carte de visite, elle se présente à un commerçant. Le code
+        au dos permet de vérifier en ligne que votre certification est toujours valable.</p>
+    </div>
+
+    <p class="sup-etat" id="message" role="status">Vérification…</p>
+
+    <article class="esp-carte" id="carte" hidden>
+      <header>
+        <img src="/logo-konekte.png" alt="Konekte">
+        <span class="esp-mention">CARTE PROFESSIONNELLE</span>
+      </header>
+      <div class="info">
+        <div id="placeholder" class="portrait">Photo</div>
+        <img id="photo" class="portrait" alt="Photo professionnelle" hidden>
+        <div class="details">
+          <small>Agent certifié</small>
+          <h1 id="nom"></h1>
+          <div id="grade"></div>
+          <small id="code"></small>
+        </div>
+      </div>
+      <footer>
+        <div>
+          <small id="date"></small>
+          <p>Scannez pour vérifier ce statut en ligne.</p>
+        </div>
+        <img id="qr" alt="Code de vérification">
+      </footer>
+    </article>
+
+    <div class="sup-actions">
+      <button id="print" hidden>Imprimer ou enregistrer en PDF</button>
+    </div>
+
+    <section class="sup-panneau" id="edition" hidden>
+      <h2>Votre photo</h2>
+      <p>Elle apparaîtra sur cette carte, visible de toute personne qui la consulte. Vous pouvez la retirer quand vous voulez.</p>
+      <div class="sup-form">
+        <label for="fichier">Choisir une photo</label>
+        <input id="fichier" type="file" accept="image/jpeg,image/png,image/webp">
+        <label class="sup-coche">
+          <input id="consent" type="checkbox">
+          <span>J'autorise la publication de ma photo professionnelle sur cette carte.</span>
+        </label>
+        <div class="sup-actions">
+          <button id="save">Enregistrer la photo</button>
+          <button class="btn btn-contour" id="remove">Retirer la photo</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="sup-garde">
+      <span>
+        <b>Cette carte prouve une certification, pas une identité.</b>
+        Elle n'autorise jamais à encaisser de l'argent à la place de Konekte ni à demander un mot de passe.
+        <span class="ht">Kat sa a pa bay dwa pou kolekte lajan ni mande modpas.</span>
+      </span>
+    </p>
+
+  </div>
+</main>
+
+<footer class="sup-pied">
+  <div class="sup-dedans">
+    <span>Konekte — espace des agents</span>
+    <a href="/agents.html">Mon espace agent</a>
+    <a href="/support-pro.html">Aide et assistance</a>
+  </div>
+</footer>
+
+<script src="/agent-carte.js"></script>
+</body>
+</html>

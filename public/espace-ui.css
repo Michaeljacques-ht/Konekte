@@ -1,0 +1,654 @@
+/* ==========================================================
+   Konekte — habillage des espaces professionnels
+   (support et agents)
+   ----------------------------------------------------------
+   Les écrans de support (V137-V142) puis les écrans agent
+   (V111-V136) sont nés en dehors du système de design :
+   palettes propres à chaque page, pas de logo, pas de
+   typographie de marque. Un commerçant bloqué, ou un agent qui
+   ouvre son espace, avait l'impression d'avoir quitté Konekte —
+   et c'est précisément le moment où il faut le rassurer.
+
+   Une seule feuille sert les deux espaces : ils partagent la
+   barre de marque, les panneaux, les pastilles et les tuiles.
+   Ce qui les distingue tient en quelques règles, groupées plus
+   bas sous « Espace agent ».
+
+   Cette feuille vient APRÈS style.css et s'appuie sur ses
+   variables et ses composants (.btn, .badge, .carte). Elle
+   n'ajoute que ce que le support exige en propre :
+
+   1. une coquille de page commune — barre de marque, colonne,
+      pied — pour que les huit écrans forment un même lieu ;
+   2. les tuiles de routage du portail, seul endroit où le
+      dessin hausse la voix : c'est là que quelqu'un de bloqué
+      choisit son chemin, et ce choix doit être évident ;
+   3. l'habillage du contenu engendré par le JavaScript, qui
+      produit des <article>, <p> et <form> sans classes — tout
+      se joue donc sur des sélecteurs d'éléments portés par un
+      conteneur connu ;
+   4. une bande d'avertissement reconnaissable, identique
+      partout, pour que la consigne de sécurité devienne un
+      repère et non du bruit qu'on finit par sauter.
+
+   Deux publics, deux ambiances : les écrans client restent sur
+   le fond clair de la plateforme ; les écrans de travail
+   (file, technicien, rapports) prennent un fond ardoise plus
+   sobre, pour qu'on sache d'un coup d'œil de quel côté du
+   guichet on se trouve.
+   ========================================================== */
+
+:root {
+  --sup-ardoise: #ECF0F6;
+  --sup-ligne: #DFE6F0;
+  --sup-tuile: 0 2px 10px rgba(11, 44, 107, .06);
+  --sup-tuile-f: 0 14px 34px rgba(11, 44, 107, .13);
+
+  /* Pictogrammes au trait, 24×24, arrondis. Déclarés une fois ici et
+     appliqués en masque, ils prennent la couleur qu'on leur donne. */
+  --ic-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 9h8M8 12.5h5'/%3E%3C/svg%3E");
+  --ic-livre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10.7 5.2 8.9 4.5 7 4.5H3.5v13H7c1.9 0 3.7.7 5 2 1.3-1.3 3.1-2 5-2h3.5v-13H17c-1.9 0-3.7.7-5 2z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E");
+  --ic-tel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2.5' width='12' height='19' rx='2.5'/%3E%3Cpath d='M10.5 18.5h3'/%3E%3C/svg%3E");
+  --ic-ticket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5V7a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7v2.5a2.5 2.5 0 0 0 0 5V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17v-2.5a2.5 2.5 0 0 0 0-5z'/%3E%3Cpath d='M13 5.5v13'/%3E%3C/svg%3E");
+  --ic-cle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8.6' cy='15.4' r='4.1'/%3E%3Cpath d='M11.6 12.4L19.5 4.5M16.4 7.6l2.1 2.1M14.3 9.7l2.1 2.1'/%3E%3C/svg%3E");
+  --ic-outils: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 3.5a5 5 0 0 0-5 7.4L3.8 17.6a2 2 0 0 0 2.8 2.8l6.7-6.7a5 5 0 0 0 6.1-6.9l-2.8 2.8-2.8-.7-.7-2.8z'/%3E%3C/svg%3E");
+  --ic-rapport: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M7 20v-6M12 20V6M17 20v-9'/%3E%3C/svg%3E");
+  --ic-boite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5h4l1.5 3h6l1.5-3h4'/%3E%3Cpath d='M5.5 4.5h13l2 9v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-4z'/%3E%3C/svg%3E");
+  --ic-crayon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3Cpath d='M14.5 6.5l3 3'/%3E%3C/svg%3E");
+  --ic-bouclier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8l7 2.8v5.2c0 4.4-2.9 8.3-7 9.4-4.1-1.1-7-5-7-9.4V5.6z'/%3E%3Cpath d='M9.2 11.8l2 2 3.6-3.6'/%3E%3C/svg%3E");
+}
+
+/* ----------------------------------------------------------
+   Coquille
+   ---------------------------------------------------------- */
+body.sup {
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.sup.sup-interne { background: var(--sup-ardoise); }
+
+/* Barre de marque. Le dégradé de la plateforme, le logo cliquable,
+   et le nom de l'écran : on sait où l'on est et comment revenir. */
+.sup-barre {
+  background: var(--degrade);
+  color: #fff;
+  padding: 14px 0;
+}
+.sup-barre .sup-dedans {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sup-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 16px; }
+.sup-logo:hover { text-decoration: none; opacity: .88; }
+.sup-logo img { height: 30px; width: auto; display: block; }
+.sup-lieu {
+  font-size: 13px; font-weight: 600; color: #D9E4FF;
+  padding-left: 14px; border-left: 1px solid rgba(255,255,255,.28);
+}
+.sup-retour {
+  margin-left: auto; color: #fff; font-size: 13.5px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.35); border-radius: var(--r-pilule);
+  padding: 8px 14px; min-height: 40px; display: inline-flex; align-items: center;
+}
+.sup-retour:hover { background: rgba(255,255,255,.14); text-decoration: none; color: #fff; }
+
+.sup-dedans { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Sur un téléphone, la barre tenait sur deux lignes et mangeait le haut
+   de l'écran. Le nom de l'écran se tronque, le bouton garde sa taille. */
+@media (max-width: 560px) {
+  .sup-barre { padding: 11px 0; }
+  .sup-barre .sup-dedans { flex-wrap: nowrap; gap: 10px; padding: 0 14px; }
+  .sup-logo { flex: none; font-size: 15px; }
+  .sup-logo img { height: 26px; }
+  .sup-lieu { flex: 1; min-width: 0; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sup-retour { flex: none; margin-left: 0; padding: 7px 12px; font-size: 13px; min-height: 38px; }
+  .sup-corps { padding: 22px 0 44px; }
+  .sup-dedans { padding: 0 14px; }
+}
+.sup-corps { flex: 1; padding: 30px 0 56px; }
+/* Colonne de lecture : sous 72 caractères, une consigne se suit
+   sans se perdre d'une ligne à l'autre. */
+.sup-corps.sup-lecture .sup-dedans { max-width: 720px; }
+
+/* ----------------------------------------------------------
+   Titre de page
+   ---------------------------------------------------------- */
+.sup-tete { margin-bottom: 26px; }
+.sup-tete h1 { font-size: 30px; }
+.sup-tete .sup-amorce {
+  font-size: 16.5px; color: var(--texte); margin-top: 8px; max-width: 62ch; line-height: 1.55;
+}
+@media (max-width: 560px) { .sup-tete h1 { font-size: 24px; } .sup-tete .sup-amorce { font-size: 15px; } }
+
+/* Précision sous un champ ou sous un formulaire : ce que la personne a
+   besoin de savoir à cet endroit précis, pas une note de bas de page. */
+.sup-aide { font-size: 13.5px; color: var(--gris); line-height: 1.5; margin-top: 10px; }
+.sup-form .sup-aide { margin-top: 8px; }
+
+/* Ligne d'état (role="status"). Vide, elle ne prend pas de place :
+   un bloc gris permanent en haut de page n'apprend rien. */
+.sup-etat:empty { display: none; }
+.sup-etat {
+  display: block; margin: 0 0 20px;
+  background: #fff; border: 1px solid var(--bordure); border-left: 3px solid var(--bleu);
+  border-radius: var(--r-champ); padding: 11px 15px;
+  font-size: 14px; color: var(--encre); font-weight: 600;
+}
+.sup-etat[data-ton="erreur"] { border-left-color: var(--rouge); background: var(--rouge-fond); color: #8E1F1F; }
+.sup-etat[data-ton="succes"] { border-left-color: var(--vert); background: var(--vert-fond); color: #07684A; }
+
+/* ----------------------------------------------------------
+   Panneaux de lecture
+   ----------------------------------------------------------
+   Volontairement plus sobres que les tuiles : tout n'est pas
+   une carte en relief, sinon plus rien ne ressort.
+   ---------------------------------------------------------- */
+.sup-panneau {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 24px; margin-bottom: 18px;
+}
+.sup-panneau > h2 { font-size: 18px; margin-bottom: 4px; }
+.sup-panneau > h2 + p { color: var(--gris); font-size: 14px; margin-bottom: 14px; }
+.sup-panneau[hidden] { display: none !important; }
+@media (max-width: 560px) { .sup-panneau { padding: 18px 16px; } }
+
+/* ----------------------------------------------------------
+   Tuiles de routage — la signature du portail
+   ----------------------------------------------------------
+   C'est le seul endroit où le dessin prend de la place. Chaque
+   tuile dit trois choses : ce que c'est, quand s'en servir, et
+   si un compte est nécessaire. Un visiteur bloqué choisit sans
+   avoir à essayer les portes une à une.
+   ---------------------------------------------------------- */
+.sup-routes {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr));
+}
+/* Sur le portail, deux colonnes larges : les quatre portes forment un
+   carré lisible, là où trois colonnes laissaient une tuile seule en bas
+   et donnaient l'impression qu'il en manquait une. */
+@media (min-width: 880px) { .sup-routes.sup-portail { grid-template-columns: repeat(2, 1fr); } }
+.sup-route {
+  display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start;
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 18px; color: var(--encre); font-weight: 400;
+  box-shadow: var(--sup-tuile);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.sup-route:hover, .sup-route:focus-visible {
+  text-decoration: none; border-color: var(--bleu); transform: translateY(-2px); box-shadow: var(--sup-tuile-f);
+}
+.sup-route[hidden] { display: none; }
+/* Pictogrammes dessinés plutôt qu'emoji : un emoji change de style d'un
+   téléphone à l'autre — plat sur un Android ancien, en relief sur un
+   iPhone — et la grille perdait son unité. Dessinés au trait et teintés
+   par la feuille de style, ils sont les mêmes partout et prennent la
+   couleur de la marque. */
+.sup-route .sup-pic {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: var(--bleu-clair); position: relative;
+}
+.sup-route .sup-pic::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--bleu); /* la couleur du trait */
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 23px 23px; mask-size: 23px 23px;
+}
+.sup-route[data-role] .sup-pic::before { background: var(--orange); }
+
+/* Chaque tracé est un SVG au trait, encodé sur place : aucun fichier à
+   charger, rien à mettre en cache, et le dessin suit la couleur. */
+.sup-pic[data-ic="chat"]::before     { -webkit-mask-image: var(--ic-chat);   mask-image: var(--ic-chat); }
+.sup-pic[data-ic="livre"]::before    { -webkit-mask-image: var(--ic-livre);  mask-image: var(--ic-livre); }
+.sup-pic[data-ic="telephone"]::before{ -webkit-mask-image: var(--ic-tel);    mask-image: var(--ic-tel); }
+.sup-pic[data-ic="ticket"]::before   { -webkit-mask-image: var(--ic-ticket); mask-image: var(--ic-ticket); }
+.sup-pic[data-ic="cle"]::before      { -webkit-mask-image: var(--ic-cle);    mask-image: var(--ic-cle); }
+.sup-pic[data-ic="outils"]::before   { -webkit-mask-image: var(--ic-outils); mask-image: var(--ic-outils); }
+.sup-pic[data-ic="rapport"]::before  { -webkit-mask-image: var(--ic-rapport);mask-image: var(--ic-rapport); }
+.sup-pic[data-ic="boite"]::before    { -webkit-mask-image: var(--ic-boite);  mask-image: var(--ic-boite); }
+.sup-pic[data-ic="crayon"]::before   { -webkit-mask-image: var(--ic-crayon); mask-image: var(--ic-crayon); }
+.sup-route b { display: block; font-size: 15.5px; font-weight: 750; color: var(--encre); }
+.sup-route span { display: block; font-size: 13.5px; color: var(--gris); margin-top: 3px; line-height: 1.5; }
+.sup-route em {
+  display: inline-block; margin-top: 9px; font-style: normal; font-size: 11.5px; font-weight: 700;
+  color: var(--gris); background: var(--gris-clair); border-radius: 999px; padding: 3px 9px;
+}
+/* Les routes réservées au personnel se distinguent sans crier. */
+.sup-route[data-role] .sup-pic { background: var(--orange-fond); }
+.sup-route[data-role] em { background: var(--orange-fond); color: #B4510E; }
+
+.sup-titre-groupe {
+  font-size: 13.5px; font-weight: 750; color: var(--gris);
+  margin: 26px 0 12px; display: flex; align-items: center; gap: 12px;
+}
+.sup-titre-groupe::after { content: ""; flex: 1; height: 1px; background: var(--bordure); }
+
+/* ----------------------------------------------------------
+   Bande de sécurité
+   ----------------------------------------------------------
+   Même forme, même place, sur tous les écrans : au bout de deux
+   visites, on la reconnaît sans la relire.
+   ---------------------------------------------------------- */
+.sup-garde {
+  display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start;
+  background: var(--orange-fond); border-radius: var(--r-champ);
+  border-left: 3px solid var(--orange);
+  padding: 14px 16px; margin: 22px 0;
+  font-size: 13.5px; line-height: 1.55; color: #8A3D08;
+}
+.sup-garde::before {
+  content: ""; width: 22px; height: 22px; margin-top: 1px; background: var(--orange);
+  -webkit-mask: var(--ic-bouclier) center / 22px 22px no-repeat;
+  mask: var(--ic-bouclier) center / 22px 22px no-repeat;
+}
+.sup-garde b { color: #7A3607; }
+.sup-garde .ht { display: block; margin-top: 4px; color: #A2561E; }
+
+/* ----------------------------------------------------------
+   Formulaires
+   ---------------------------------------------------------- */
+.sup-form label { margin-top: 16px; }
+.sup-form label:first-child { margin-top: 0; }
+.sup-form input, .sup-form select, .sup-form textarea { width: 100%; }
+.sup-form textarea { min-height: 110px; resize: vertical; }
+/* Une case à cocher ne se met pas en colonne : étiquette à droite,
+   zone cliquable entière. */
+.sup-coche {
+  display: flex; gap: 11px; align-items: flex-start;
+  font-weight: 500; font-size: 13.5px; color: var(--texte); line-height: 1.5;
+  background: var(--gris-clair); border-radius: var(--r-champ); padding: 13px 15px;
+  margin-top: 16px; cursor: pointer;
+}
+.sup-coche input { width: 19px; height: 19px; flex: none; margin-top: 2px; }
+.sup-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+.sup-duo { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 620px) { .sup-duo { grid-template-columns: 1fr; } }
+
+/* Barre d'outils : filtre + actions sur une seule ligne qui se replie. */
+.sup-outils { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+.sup-outils label { margin: 0 0 6px; }
+.sup-outils > div { min-width: 170px; }
+.sup-outils select, .sup-outils input { width: 100%; }
+
+/* ----------------------------------------------------------
+   Contenu engendré par le JavaScript
+   ----------------------------------------------------------
+   Les scripts créent des <article>, <h3>, <p>, <form> nus. On
+   les habille depuis leur conteneur, sans toucher au code qui
+   les fabrique.
+   ---------------------------------------------------------- */
+/* Les scripts ajoutent les éléments dans l'ordre où ils les fabriquent,
+   qui n'est pas l'ordre de lecture : le lien vers l'assistance à distance
+   atterrissait entre le titre et l'état du ticket. On remet la colonne
+   dans l'ordre sans toucher au code qui la remplit. */
+.sup-flux > article {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 20px; margin-bottom: 14px;
+  display: flex; flex-direction: column;
+}
+.sup-flux > article > h2,
+.sup-flux > article > h3  { order: 0; }
+.sup-flux > article > .sup-meta { order: 1; }
+.sup-flux > article > p,
+.sup-flux > article > h4,
+.sup-flux > article > small { order: 2; }
+.sup-flux > article > select { order: 3; align-self: flex-start; min-width: 190px; margin-top: 14px; }
+.sup-flux > article > button { order: 4; }
+.sup-flux > article > form { order: 5; }
+.sup-flux > article > a { order: 6; align-self: flex-start; }
+/* Une action secondaire se présente comme un bouton discret, pas comme
+   un lien de bas de page. */
+.sup-flux > article > a.sup-action {
+  border: 1.5px solid var(--bordure); border-radius: var(--r-pilule);
+  padding: 9px 15px; font-size: 13.5px; color: var(--marine);
+  min-height: 42px; display: inline-flex; align-items: center; margin-top: 16px;
+}
+.sup-flux > article > a.sup-action:hover { background: var(--bleu-clair); border-color: var(--bleu); text-decoration: none; }
+.sup-flux > article > h2,
+.sup-flux > article > h3 { font-size: 16.5px; margin-bottom: 8px; }
+.sup-flux > article > h4 { font-size: 14px; margin-top: 14px; color: var(--encre); }
+.sup-flux > article > p {
+  font-size: 14.5px; line-height: 1.6; color: var(--texte);
+  white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px;
+}
+.sup-flux > article > small { display: block; margin-top: 10px; font-size: 12px; color: var(--gris); }
+/* La question posée est reprise en tête de chaque réponse : on la
+   distingue du texte de la réponse, sinon on ne sait plus qui parle. */
+.sup-flux > article > h3.sup-question {
+  font-size: 15px; color: var(--marine); padding-left: 13px;
+  border-left: 3px solid var(--bleu-vif); line-height: 1.45;
+}
+.sup-flux > article > a { display: inline-block; margin-top: 10px; font-size: 14px; }
+.sup-flux > article > button { margin-top: 12px; margin-right: 8px; }
+.sup-flux > article > form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--bordure); }
+.sup-flux > article > form textarea { width: 100%; min-height: 86px; }
+/* Le sélecteur de fichier natif est laid et illisible à côté de son
+   étiquette : on l'encadre comme une zone de dépôt. */
+.sup-flux > article > form label:has(input[type="file"]) {
+  display: block; border: 1.5px dashed var(--bordure); border-radius: var(--r-champ);
+  padding: 14px 16px; background: var(--gris-clair); font-weight: 600; font-size: 13.5px; color: var(--texte);
+}
+.sup-flux > article > form input[type="file"] { display: block; margin-top: 10px; max-width: 100%; font-size: 13px; }
+.sup-flux > article > form label { margin: 12px 0 6px; }
+.sup-flux > article > form select, .sup-flux > article > form input { width: 100%; max-width: 280px; }
+.sup-flux > article > form button { margin-top: 14px; }
+/* Le message seul rendu par le script quand la liste est vide. */
+.sup-flux > p { color: var(--gris); font-size: 14px; }
+
+/* Bandeau de tête de la file : combien de demandes, ce qui presse, et
+   les indicateurs de l'équipe. Groupés, ils se lisent ; dispersés en
+   lignes nues au-dessus de la liste, ils ressemblaient à des restes. */
+.sup-resume:empty { display: none; }
+.sup-resume {
+  background: var(--gris-clair); border-radius: var(--r-champ);
+  padding: 13px 16px; margin-bottom: 16px;
+}
+.sup-resume p { font-size: 13.5px; color: var(--texte); }
+.sup-resume p:first-child { font-weight: 700; color: var(--encre); }
+.sup-resume p + p { margin-top: 5px; }
+.sup-resume .sup-alerte {
+  color: #B02121; font-weight: 700;
+  display: flex; gap: 8px; align-items: baseline;
+}
+.sup-resume .sup-alerte::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rouge); flex: none; }
+
+/* Certains scripts (assistance à distance) posent leurs commandes
+   directement dans le conteneur, en dehors de tout article. */
+.sup-flux > button { margin: 14px 10px 0 0; }
+.sup-flux > label {
+  display: flex; gap: 11px; align-items: flex-start; margin-top: 16px;
+  background: var(--gris-clair); border-radius: var(--r-champ); padding: 13px 15px;
+  font-weight: 500; font-size: 13.5px; color: var(--texte); line-height: 1.5; cursor: pointer;
+}
+.sup-flux > label input { width: 19px; height: 19px; flex: none; margin-top: 2px; }
+
+/* Ligne de métadonnées : les scripts l'émettent en pastilles. */
+.sup-meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 10px; }
+.sup-meta .pastille {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 11px;
+  background: var(--gris-clair); color: var(--gris); white-space: nowrap;
+}
+.sup-meta .pastille[data-statut="ouvert"]   { background: var(--bleu-clair); color: var(--bleu-fonce); }
+.sup-meta .pastille[data-statut="en_cours"] { background: #EFEAFB; color: #4B2E9E; }
+.sup-meta .pastille[data-statut="attente"]  { background: var(--orange-fond); color: #B4510E; }
+.sup-meta .pastille[data-statut="resolu"],
+.sup-meta .pastille[data-statut="ferme"]    { background: var(--vert-fond); color: #07684A; }
+.sup-meta .pastille[data-priorite="haute"]    { background: var(--orange-fond); color: #B4510E; }
+.sup-meta .pastille[data-priorite="critique"] { background: var(--rouge-fond); color: #B02121; }
+.sup-meta .sup-ref { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--gris); }
+
+/* Fil de discussion d'un ticket : qui parle, et quand. */
+.sup-flux > article > p.sup-message {
+  background: var(--gris-clair); border-radius: var(--r-champ);
+  padding: 12px 14px; margin-top: 10px;
+}
+.sup-flux > article > p.sup-message b { color: var(--encre); }
+.sup-flux > article > p.sup-message .sup-quand { color: var(--gris); font-weight: 600; font-size: 12px; }
+
+/* ----------------------------------------------------------
+   Centre d'aide : articles dépliables
+   ---------------------------------------------------------- */
+.sup-articles > article {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 20px 22px; margin-bottom: 12px;
+}
+.sup-articles > article > h2 { font-size: 16.5px; }
+.sup-articles > article > p {
+  margin-top: 8px; font-size: 14.5px; line-height: 1.65; color: var(--texte);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sup-articles > article > button { margin-top: 14px; }
+.sup-articles > p { color: var(--gris); font-size: 14.5px; padding: 22px; text-align: center; }
+
+/* ----------------------------------------------------------
+   Rapports
+   ---------------------------------------------------------- */
+.sup-kpi { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.sup-kpi > div {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-champ);
+  padding: 15px 16px; font-size: 12.5px; color: var(--gris); font-weight: 600; line-height: 1.35;
+}
+.sup-kpi > div > strong {
+  display: block; font-size: 25px; font-weight: 800; color: var(--encre);
+  margin-top: 6px; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.sup-tableau { overflow-x: auto; }
+.sup-tableau table { min-width: 780px; }
+.sup-tableau td { font-variant-numeric: tabular-nums; }
+/* Douze colonnes de chiffres : sans une colonne de noms qui reste en
+   place, on fait défiler et on ne sait plus quelle ligne on lit. */
+.sup-tableau th:first-child, .sup-tableau td:first-child {
+  position: sticky; left: 0; background: #fff;
+  font-weight: 700; color: var(--encre); min-width: 132px;
+  box-shadow: 1px 0 0 var(--bordure);
+}
+/* Les capitales rendent ces en-têtes plus longs et moins lisibles, pour
+   douze colonnes serrées ; la casse normale se parcourt mieux. */
+.sup-tableau th { text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 1.3; }
+
+/* ----------------------------------------------------------
+   Questions fréquentes repliables
+   ---------------------------------------------------------- */
+.sup-faq details { border: 1px solid var(--bordure); border-radius: var(--r-champ); margin-top: 10px; background: #fff; }
+.sup-faq summary {
+  cursor: pointer; padding: 14px 16px; font-weight: 700; font-size: 14.5px; color: var(--encre);
+  min-height: 48px; display: flex; align-items: center; list-style: none;
+}
+.sup-faq summary::-webkit-details-marker { display: none; }
+.sup-faq summary::before { content: "+"; margin-right: 11px; color: var(--bleu); font-size: 17px; font-weight: 700; }
+.sup-faq details[open] summary::before { content: "–"; }
+.sup-faq details[open] summary { border-bottom: 1px solid var(--bordure); }
+.sup-faq details > p { padding: 14px 16px; font-size: 14px; line-height: 1.6; color: var(--texte); }
+
+/* ----------------------------------------------------------
+   Pied
+   ---------------------------------------------------------- */
+.sup-pied {
+  border-top: 1px solid var(--bordure); background: #fff;
+  padding: 20px 0; font-size: 13px; color: var(--gris);
+}
+body.sup-interne .sup-pied { background: transparent; }
+.sup-pied .sup-dedans { display: flex; gap: 8px 20px; flex-wrap: wrap; align-items: center; }
+.sup-pied a { font-size: 13px; }
+
+/* ----------------------------------------------------------
+   Socle : cibles tactiles, focus, mouvement
+   ----------------------------------------------------------
+   Repris de agent-ui.css, qui avait raison sur ce point : sur un
+   téléphone tenu d'une main, en plein soleil, une cible de 30 px
+   se rate une fois sur trois.
+   ---------------------------------------------------------- */
+body.sup button, body.sup .btn, body.sup select,
+body.sup input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) { min-height: 44px; }
+body.sup button:not(.btn) {
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  background: var(--degrade); color: #fff; border: 0; border-radius: var(--r-champ);
+  padding: 11px 18px;
+}
+body.sup button:not(.btn):hover { filter: brightness(1.07); }
+body.sup button:not(.btn):disabled { opacity: .5; cursor: not-allowed; filter: none; }
+body.sup a:focus-visible, body.sup button:focus-visible, body.sup summary:focus-visible,
+body.sup input:focus-visible, body.sup select:focus-visible, body.sup textarea:focus-visible {
+  outline: 3px solid var(--orange); outline-offset: 2px;
+}
+body.sup [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  body.sup *, body.sup *::before { transition: none !important; animation: none !important; }
+  .sup-route:hover { transform: none; }
+}
+@media print {
+  .sup-barre, .sup-pied, .sup-garde, .sup-outils { display: none !important; }
+  body.sup { background: #fff; }
+  .sup-panneau, .sup-flux > article { border-color: #ccc; box-shadow: none; }
+}
+
+/* ==========================================================
+   Espace agent
+   ----------------------------------------------------------
+   Les scripts de l'espace agent construisent leurs écrans en
+   <section> et <article> nus, souvent imbriqués, sans classes.
+   On les habille depuis leur conteneur — #contenu, #content,
+   #historique — comme on l'a fait pour le support.
+
+   Deux pages font exception et méritent mieux qu'un panneau :
+   la carte professionnelle et le certificat. Ce sont les deux
+   seules choses qu'un agent montre à un commerçant pour se
+   présenter. Elles sont traitées comme des objets imprimés.
+   ========================================================== */
+
+/* Conteneurs engendrés : même traitement que la file du support. */
+.esp-sortie > section,
+.esp-sortie > article {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 22px; margin-bottom: 16px;
+}
+.esp-sortie section section,
+.esp-sortie section article {
+  background: var(--gris-clair); border: 0; border-radius: var(--r-champ);
+  padding: 16px; margin-top: 12px;
+}
+/* Rien à afficher : on dit ce qui manque et ce qui le remplira, plutôt
+   que de laisser un titre seul au-dessus du vide. */
+.esp-sortie .esp-vide {
+  color: var(--gris); font-size: 14px; line-height: 1.55;
+  background: var(--gris-clair); border-radius: var(--r-champ);
+  padding: 13px 15px; margin-top: 10px;
+}
+.esp-sortie section article .esp-vide { background: #fff; }
+/* Les quatre étapes de la vie d'un agent, lisibles d'un coup d'œil. */
+.esp-sortie .pastille[data-statut="candidat"]  { background: var(--orange-fond); color: #B4510E; }
+.esp-sortie .pastille[data-statut="formation"] { background: #EFEAFB; color: #4B2E9E; }
+.esp-sortie .pastille[data-statut="certifie"]  { background: var(--vert-fond); color: #07684A; }
+.esp-sortie .pastille[data-statut="suspendu"]  { background: var(--rouge-fond); color: #B02121; }
+.esp-sortie h2 { font-size: 18px; margin-bottom: 10px; }
+.esp-sortie h3 { font-size: 15.5px; margin-bottom: 6px; }
+.esp-sortie p { font-size: 14.5px; line-height: 1.6; color: var(--texte); margin-top: 7px; overflow-wrap: anywhere; }
+.esp-sortie p:empty { display: none; }
+.esp-sortie > a,
+.esp-sortie section > a { display: inline-block; margin-top: 10px; margin-right: 14px; font-size: 14px; }
+.esp-sortie button { margin: 12px 10px 0 0; }
+.esp-sortie input, .esp-sortie select { margin-top: 10px; max-width: 320px; }
+.esp-sortie input[readonly] {
+  background: var(--gris-clair); font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px; max-width: 100%; width: 100%;
+}
+.esp-sortie img { border-radius: var(--r-champ); margin-top: 12px; }
+.esp-sortie dl { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 6px 16px; margin-top: 10px; font-size: 14px; }
+.esp-sortie dt { font-weight: 700; color: var(--encre); }
+.esp-sortie dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--texte); }
+@media (max-width: 560px) { .esp-sortie dl { grid-template-columns: 1fr; } .esp-sortie dd { margin-bottom: 8px; } }
+
+/* Les chiffres de l'espace agent : la classe `grid` vient du script. */
+.esp-sortie .grid {
+  display: grid; gap: 12px; margin-top: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+}
+.esp-sortie .grid article {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-champ);
+  padding: 15px 16px; margin: 0;
+}
+.esp-sortie .grid article p { font-size: 12.5px; color: var(--gris); font-weight: 600; margin: 0; }
+.esp-sortie .grid article strong {
+  display: block; font-size: 22px; font-weight: 800; color: var(--encre);
+  margin-top: 5px; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+
+/* Lignes de rapprochement financier (classes posées par agent-finance.js). */
+.esp-sortie .finance-count { font-weight: 700; color: var(--encre); font-size: 14px; }
+.esp-sortie .finance-row { background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-champ); padding: 16px; margin-top: 12px; }
+
+/* Tuiles de modules, reprises du portail d'aide. */
+.esp-modules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 4px; }
+.esp-modules a {
+  display: block; background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 17px 18px; color: var(--encre); font-weight: 750; font-size: 15px;
+  box-shadow: var(--sup-tuile); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.esp-modules a:hover { text-decoration: none; border-color: var(--bleu); transform: translateY(-2px); box-shadow: var(--sup-tuile-f); }
+.esp-modules small { display: block; margin-top: 4px; font-weight: 400; font-size: 13px; color: var(--gris); line-height: 1.5; }
+
+/* Message d'erreur des scripts agent (#msg). */
+.esp-msg:empty { display: none; }
+.esp-msg {
+  display: block; background: var(--rouge-fond); border-left: 3px solid var(--rouge);
+  border-radius: var(--r-champ); padding: 12px 15px; margin-bottom: 18px;
+  color: #8E1F1F; font-size: 14px; font-weight: 600; white-space: pre-wrap;
+}
+
+/* ----------------------------------------------------------
+   Carte professionnelle
+   ----------------------------------------------------------
+   Format carte de visite (85,6 × 54 mm) à l'impression. Le
+   liseré doré est la seule touche de la gamme qui ne vient pas
+   de la palette : il distingue l'agent certifié, et c'est tout
+   l'objet de cette carte.
+   ---------------------------------------------------------- */
+.esp-carte {
+  background: linear-gradient(135deg, #071E4C 0%, #0B2C6B 55%, #14407F 100%);
+  color: #fff; border-radius: 18px; padding: 24px;
+  border-bottom: 6px solid #D5AA58; box-shadow: var(--ombre-f);
+}
+.esp-carte header { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.esp-carte header img { width: 92px; max-height: 44px; object-fit: contain; background: #fff; border-radius: 7px; padding: 5px 7px; }
+.esp-carte .esp-mention { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: #B9CDEE; }
+.esp-carte h1 { font-size: 23px; margin: 7px 0 2px; color: #fff; }
+.esp-carte .info { display: flex; gap: 17px; align-items: center; margin: 20px 0; }
+.esp-carte .portrait {
+  width: 88px; height: 110px; object-fit: cover; border-radius: 10px; flex: none;
+  background: rgba(255,255,255,.14); display: grid; place-items: center;
+  color: #B9CDEE; font-size: 12px; border: 1px solid rgba(255,255,255,.2);
+}
+.esp-carte .details { min-width: 0; overflow-wrap: anywhere; }
+.esp-carte .details div { font-size: 14px; color: #D9E4FF; margin-top: 3px; }
+.esp-carte footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.esp-carte footer p { font-size: 11.5px; color: #B9CDEE; margin-top: 3px; }
+.esp-carte #qr { width: 94px; background: #fff; padding: 5px; border-radius: 7px; flex: none; }
+.esp-carte small { color: #B9CDEE; font-size: 11.5px; }
+
+/* ----------------------------------------------------------
+   Certificat
+   ---------------------------------------------------------- */
+.esp-certificat {
+  background: #fff; border: 1px solid var(--bordure); border-radius: var(--r-carte);
+  padding: 46px 40px; text-align: center; box-shadow: var(--ombre);
+  position: relative; overflow: hidden;
+}
+.esp-certificat::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--degrade-accent); }
+.esp-certificat img { height: 46px; width: auto; }
+.esp-certificat .esp-mention { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: var(--gris); margin-top: 20px; }
+.esp-certificat h1 { font-size: 30px; margin-top: 8px; }
+.esp-certificat .esp-nom { font-size: 26px; font-weight: 800; color: var(--marine); margin: 26px 0 6px; letter-spacing: -.02em; }
+.esp-certificat .esp-regle { width: 82px; height: 3px; background: #D5AA58; border-radius: 2px; margin: 18px auto; }
+.esp-certificat p { font-size: 14.5px; color: var(--texte); }
+.esp-certificat .esp-ref { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--gris); }
+
+@media print {
+  .esp-carte {
+    width: 85.6mm; min-height: 54mm; padding: 4mm; border-radius: 3mm; font-size: 9pt;
+    box-shadow: none; border-bottom-width: 2mm;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .esp-carte h1 { font-size: 12pt; }
+  .esp-carte .portrait { width: 19mm; height: 23mm; }
+  .esp-carte #qr { width: 19mm; }
+  .esp-carte header img { width: 20mm; }
+  .esp-carte .info { margin: 3mm 0; gap: 3mm; }
+  .esp-certificat { box-shadow: none; border: 0; padding: 10mm; }
+  .esp-modules, .esp-msg { display: none !important; }
+}
+
+/* Texte de contrat : respecte les retours à la ligne du document sans
+   imposer une chasse fixe, qui le rendrait moins lisible qu'un contrat. */
+.esp-contrat {
+  white-space: pre-wrap; overflow-wrap: anywhere; font: inherit;
+  font-size: 14.5px; line-height: 1.7; color: var(--texte);
+  background: var(--gris-clair); border-radius: var(--r-champ);
+  padding: 18px 20px; margin-top: 12px; max-height: 420px; overflow-y: auto;
+}

@@ -1,0 +1,2 @@
+# V139 — Assistant technique
+Recherche locale par mots-clés FR/HT, guides publiés. IA facultative avec consentement et compte connecté : SUPPORT_AI_ENABLED=true, OPENAI_API_KEY, SUPPORT_AI_MODEL. Aucun appel externe testé. Limites par processus : 15 questions/h par utilisateur ou IP, 60 appels IA/h, 350 jetons de sortie demandés. Historique dans la page uniquement. Tickets via liens existants. Pas de diagnostic système réel, de test navigateur ou de déploiement.
